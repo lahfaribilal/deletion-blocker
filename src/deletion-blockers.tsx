@@ -140,6 +140,9 @@ export function DeletionBlockersWidget() {
           <h1 id="db-title">{deletion.phase === "deleted" ? `Deleted ${deletion.target.name}` : displayedTarget ? `Delete ${displayedTarget.name}` : "Delete configuration"}</h1>
           {displayedTarget && <p className="db-project">{displayedTarget.project || "Project not specified"}</p>}
         </div>
+        {!canConfirm && !deleting && (
+          <button className="db-button db-button--close" type="button" onClick={close}>Close</button>
+        )}
       </header>
       <section className="db-body">
         {deletion.phase !== "idle" ? (
@@ -211,10 +214,10 @@ export function DeletionBlockersWidget() {
         )}
       </section>
 
-      {(canConfirm || deletion.phase === "deleted") && <footer className="db-footer">
-        <button className="db-button" type="button" onClick={close}>{canConfirm ? "Cancel" : "Close"}</button>
-        {canConfirm && <button className="db-button db-button--danger" type="button"
-          onClick={() => { void confirmDelete(); }}>Delete configuration</button>}
+      {canConfirm && <footer className="db-footer">
+        <button className="db-button" type="button" onClick={close}>Cancel</button>
+        <button className="db-button db-button--danger" type="button"
+          onClick={() => { void confirmDelete(); }}>Delete configuration</button>
       </footer>}
     </main>
   );

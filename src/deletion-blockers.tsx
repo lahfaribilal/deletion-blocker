@@ -128,6 +128,7 @@ export function DeletionBlockersWidget() {
   const headerWarning = deletion.phase !== "deleted" && (usable || deleting || deletion.phase === "error" || failed);
   const displayedTarget = deletion.phase !== "idle" ? deletion.target : usable ? result.target : undefined;
   const canConfirm = usable && count === 0 && deletion.phase === "idle";
+  const showBlockerRefresh = usable && count > 0 && deletion.phase === "idle";
   const showSearch = count > 5 || Boolean(search);
 
   return (
@@ -140,9 +141,6 @@ export function DeletionBlockersWidget() {
           <h1 id="db-title">{deletion.phase === "deleted" ? `Deleted ${deletion.target.name}` : displayedTarget ? `Delete ${displayedTarget.name}` : "Delete configuration"}</h1>
           {displayedTarget && <p className="db-project">{displayedTarget.project || "Project not specified"}</p>}
         </div>
-        {!canConfirm && !deleting && (
-          <button className="db-button db-button--close" type="button" onClick={close}>Close</button>
-        )}
       </header>
       <section className="db-body">
         {deletion.phase !== "idle" ? (
@@ -203,10 +201,7 @@ export function DeletionBlockersWidget() {
                   </table>
                   {visibleChildren.length === 0 && <p className="db-no-results" role="status">No children match “{search}”. All {count} dependencies still block deletion.</p>}
                 </div>
-                <div className="db-list-actions">
-                  {query && <p className="db-list-note" role="status">{visibleChildren.length} of {count} shown</p>}
-                  <button type="button" className="db-link" onClick={refresh}><Icon kind="refresh" />Refresh</button>
-                </div>
+                {query && <p className="db-list-note" role="status">{visibleChildren.length} of {count} shown</p>}
               </>
             ) : (
               <p className="db-confirmation">Delete <strong>{result.target.name}</strong> permanently? This also removes its parent links.</p>
@@ -214,10 +209,13 @@ export function DeletionBlockersWidget() {
         )}
       </section>
 
-      {canConfirm && <footer className="db-footer">
-        <button className="db-button" type="button" onClick={close}>Cancel</button>
-        <button className="db-button db-button--danger" type="button"
-          onClick={() => { void confirmDelete(); }}>Delete configuration</button>
+      {!deleting && <footer className="db-footer">
+        {showBlockerRefresh && <button type="button" className="db-link db-footer-refresh" onClick={refresh}>
+          <Icon kind="refresh" />Refresh
+        </button>}
+        <button className="db-button" type="button" onClick={close}>{canConfirm ? "Cancel" : "Close"}</button>
+        {canConfirm && <button className="db-button db-button--danger" type="button"
+          onClick={() => { void confirmDelete(); }}>Delete configuration</button>}
       </footer>}
     </main>
   );

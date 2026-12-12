@@ -17,7 +17,7 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--db-accent);
 .db-widget { width: 100%; margin: 0; background: #fff; color: var(--db-ink); font-size: 13px; line-height: 1.5; }
 .db-icon { display: inline-block; flex: 0 0 auto; vertical-align: middle; }
 .db-heading { display: flex; align-items: flex-start; gap: 10px; padding: 14px 16px 12px; border-bottom: 1px solid var(--db-line); background: var(--db-soft); }
-.db-heading-copy { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.db-heading-copy { min-width: 0; overflow-wrap: anywhere; }
 .db-heading h1 { margin: 0; font-size: 17px; font-weight: 650; line-height: 1.3; }
 .db-heading-icon { display: grid; place-items: center; flex: none; width: 32px; height: 32px; border: 1px solid #cce3e1; border-radius: 7px; background: #edf7f6; color: var(--db-accent); }
 .db-heading-icon .db-icon { width: 17px; height: 17px; }
@@ -47,14 +47,13 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--db-accent);
 .db-parent--target { color: var(--db-ink); font-weight: 650; }
 .db-link { display: inline-flex; align-items: center; gap: 5px; border: 0; padding: 3px 0; background: none; color: var(--db-accent); font-size: 12px; font-weight: 650; }
 .db-link:hover { text-decoration: underline; }
-.db-list-actions { display: flex; align-items: center; gap: 8px; margin-top: 4px; }
-.db-list-actions button { margin-left: auto; }
 .db-list-note, .db-no-results { margin: 0; font-size: 12px; color: var(--db-muted); }
+.db-list-note { margin-top: 4px; }
 .db-no-results { padding: 8px 10px; overflow-wrap: anywhere; }
 .db-footer { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 8px; padding: 10px 16px; border-top: 1px solid #e4e8ea; }
+.db-footer-refresh { margin-right: auto; }
 .db-button { display: inline-flex; align-items: center; justify-content: center; gap: 5px; padding: 5px 12px; border: 1px solid #cbd3d6; border-radius: 4px; background: white; color: var(--db-ink); font-weight: 600; }
 .db-button:hover { background: #f3f6f7; }
-.db-button--close { flex: none; padding: 3px 8px; font-size: 12px; color: var(--db-muted); }
 .db-button--danger { border-color: #ad302b; background: #ad302b; color: white; }
 .db-button--danger:hover { border-color: #8f2723; background: #8f2723; }
 .db-state { color: var(--db-muted); overflow-wrap: anywhere; }
